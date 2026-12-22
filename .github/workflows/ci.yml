@@ -36,8 +36,9 @@ jobs:
 
       - name: Run ShellCheck (POSIX sh)
         run: |
-          shellcheck -s sh -S warning components/redis/install.sh tests/test_redis.sh
+          shellcheck -s sh -S warning components/redis/install.sh tests/test_redis.sh components/jdk/install.sh tests/test_jdk.sh
 
-      - name: Run Redis unit tests
+      - name: Run unit tests
         run: |
           sh tests/test_redis.sh components/redis/install.sh
+          sh tests/test_jdk.sh components/jdk/install.sh
