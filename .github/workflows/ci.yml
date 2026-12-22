@@ -36,9 +36,10 @@ jobs:
 
       - name: Run ShellCheck (POSIX sh)
         run: |
-          shellcheck -s sh -S warning components/redis/install.sh tests/test_redis.sh components/jdk/install.sh tests/test_jdk.sh
+          shellcheck -s sh -S warning components/redis/install.sh tests/test_redis.sh components/jdk/install.sh tests/test_jdk.sh components/postgresql/install.sh tests/test_postgresql.sh
 
       - name: Run unit tests
         run: |
           sh tests/test_redis.sh components/redis/install.sh
           sh tests/test_jdk.sh components/jdk/install.sh
+          sh tests/test_postgresql.sh components/postgresql/install.sh

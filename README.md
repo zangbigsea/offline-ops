@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **Redis** | [components/redis/install.sh](components/redis/install.sh) | ✅ 已完成 | 离线源码编译核心（跳过模块），支持交互安装、在线改配（备份+自动回滚）、安全卸载、状态查看；CentOS 实测通过 |
 | **JDK** | [components/jdk/install.sh](components/jdk/install.sh) | ✅ 已完成 | 自动扫描目录下 JDK 包（`.tar.gz`/`.tgz`/`.tar.xz`/`.tar.bz2`/`.zip`/`.rpm`），交互选择安装、架构校验、环境变量 `JAVA_HOME`/`PATH` 配置与多版本切换 |
-| **PostgreSQL** | `components/postgresql/` | 🚧 规划中 | 离线安装、随机超管密码、`pg_hba.conf` 远程访问与内存参数调优 |
+| **PostgreSQL** | [components/postgresql/install.sh](components/postgresql/install.sh) | ✅ 已完成 | 固定扫描 `packages/` 源码包安装、随机超管密码、`pg_hba.conf` 远程访问、内存参数自动推荐调优、改配自动备份回滚 |
 | **Nginx 等** | `components/` | 📋 按需扩展 | Nginx、Maven、Kafka、MinIO、Nacos 等 Java 生态常用组件 |
 
 ## 目录结构
@@ -26,12 +26,17 @@ java-stack-offline-installer/
 │   │   ├── install.sh         # JDK 离线扫描选择与环境变量配置脚本
 │   │   ├── versions.env       # 推荐 LTS 版本与官方下载参考
 │   │   └── README.md          # JDK 详细使用与验证说明
+│   ├── postgresql/
+│   │   ├── install.sh         # PostgreSQL 离线交互式管理脚本
+│   │   ├── versions.env       # 推荐版本与官方下载元数据
+│   │   └── README.md          # PostgreSQL 详细使用与验证说明
 │   └── redis/
 │       ├── install.sh         # Redis 离线交互式管理脚本
 │       ├── versions.env       # 推荐版本与官方下载元数据
 │       └── README.md          # Redis 详细使用与验证说明
 ├── tests/
 │   ├── test_jdk.sh            # JDK POSIX sh 自动化单元测试
+│   ├── test_postgresql.sh     # PostgreSQL POSIX sh 自动化单元测试
 │   └── test_redis.sh          # POSIX sh 自动化单元测试
 └── .github/
     └── workflows/
@@ -64,6 +69,7 @@ sudo sh install.sh --install --port 6379 --bind 0.0.0.0 --persistence hybrid -y
 ```bash
 sh tests/test_redis.sh components/redis/install.sh
 sh tests/test_jdk.sh components/jdk/install.sh
+sh tests/test_postgresql.sh components/postgresql/install.sh
 ```
 
 ## 开源协议
