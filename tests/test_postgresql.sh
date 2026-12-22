@@ -90,7 +90,7 @@ assert_eq "pg conf port updated" "5433" "$(read_pg_conf_value "$PG_CONF" "port")
 assert_eq "pg conf listen updated" "0.0.0.0" "$(read_pg_conf_value "$PG_CONF" "listen_addresses")"
 assert_eq "pg conf max_connections updated" "300" "$(read_pg_conf_value "$PG_CONF" "max_connections")"
 assert_eq "pg conf shared_buffers updated" "512MB" "$(read_pg_conf_value "$PG_CONF" "shared_buffers")"
-assert_eq "pg conf single managed start marker" "1" "$(grep -c '^# --- Managed by java-stack-offline-installer ---$' "$PG_CONF" | tr -d ' \t\r\n')"
+assert_eq "pg conf single managed start marker" "1" "$(grep -c '^# --- Managed by offline-ops ---$' "$PG_CONF" | tr -d ' \t\r\n')"
 assert_eq "pg conf preserves original setting" "1GB" "$(read_pg_conf_value "$PG_CONF" "max_wal_size")"
 
 # 10. Managed pg_hba.conf idempotency
@@ -98,7 +98,7 @@ HBA_CONF="$TMP/pg_hba.conf"
 printf 'local   all             all                                     peer\n' > "$HBA_CONF"
 update_pg_hba_managed "$HBA_CONF" "0.0.0.0/0" "scram-sha-256"
 update_pg_hba_managed "$HBA_CONF" "10.0.0.0/8" "scram-sha-256"
-assert_eq "hba single managed start marker" "1" "$(grep -c '^# --- Managed by java-stack-offline-installer ---$' "$HBA_CONF" | tr -d ' \t\r\n')"
+assert_eq "hba single managed start marker" "1" "$(grep -c '^# --- Managed by offline-ops ---$' "$HBA_CONF" | tr -d ' \t\r\n')"
 assert_eq "hba has updated cidr" "1" "$(grep -c '10\.0\.0\.0/8' "$HBA_CONF" | tr -d ' \t\r\n')"
 assert_eq "hba removed old cidr" "0" "$(grep -c '0\.0\.0\.0/0' "$HBA_CONF" | tr -d ' \t\r\n')"
 

@@ -1,4 +1,4 @@
-# java-stack-offline-installer
+# offline-ops
 
 面向 Java 技术栈的**离线优先、跨 Linux 发行版、交互式一键安装脚本集合**。
 
@@ -16,7 +16,7 @@
 ## 目录结构
 
 ```text
-java-stack-offline-installer/
+offline-ops/
 ├── .gitattributes             # 强制 shell/配置/文档使用 LF 换行符
 ├── .gitignore                 # 忽略大安装包 (*.tar.gz/*.rpm/*.deb/*.apk) 与构建产物
 ├── LICENSE                    # MIT 协议

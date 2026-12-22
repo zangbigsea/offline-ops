@@ -68,8 +68,8 @@ SVC_RESTART=""
 SVC_STATUS=""
 FW_HINTS=""
 
-PG_CONF_START="# --- Managed by java-stack-offline-installer ---"
-PG_CONF_END="# --- End managed by java-stack-offline-installer ---"
+PG_CONF_START="# --- Managed by offline-ops ---"
+PG_CONF_END="# --- End managed by offline-ops ---"
 
 cleanup() {
     if [ -n "$BUILD_TMP" ] && [ -d "$BUILD_TMP" ]; then

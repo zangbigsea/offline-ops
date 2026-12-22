@@ -564,7 +564,7 @@ write_env_profile() {
 
     _wep_tmp="${PROFILE_FILE}.tmp.$$"
     {
-        printf '# Managed by java-stack-offline-installer (components/jdk/install.sh)\n'
+        printf '# Managed by offline-ops (components/jdk/install.sh)\n'
         printf '# Do not edit manually; re-run install.sh --switch to change active JDK.\n'
         printf 'export JAVA_HOME="%s"\n' "$_wep_home"
         if [ -d "${_wep_home}/jre" ]; then
@@ -855,7 +855,7 @@ action_uninstall() {
         rm -f "$(current_link_path)"
         _un_remaining="$(list_installed_jdks)"
         if [ -z "$_un_remaining" ] && [ "$SETUP_ENV" = "yes" ] && [ -f "$PROFILE_FILE" ]; then
-            if grep -q 'java-stack-offline-installer' "$PROFILE_FILE" 2>/dev/null; then
+            if grep -q 'offline-ops' "$PROFILE_FILE" 2>/dev/null; then
                 rm -f "$PROFILE_FILE"
                 log_info "已移除环境变量配置: $PROFILE_FILE"
             fi
