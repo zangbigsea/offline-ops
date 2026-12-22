@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Unix LF line endings on shell scripts
+        run: |
+          set -eu
+          for f in $(find . -name '*.sh' -type f | sort); do
+            cr="$(tr -cd '\r' < "$f" | wc -c | tr -d ' ')"
+            if [ "$cr" -ne 0 ]; then
+              echo "ERROR: $f contains $cr CR byte(s); convert to LF." >&2
+              exit 1
+            fi
+          done
+          echo "All shell scripts use LF line endings."
+
+      - name: Run sh -n and bash -n syntax checks
+        run: |
+          set -eu
+          for f in $(find . -name '*.sh' -type f | sort); do
+            echo "Checking $f"
+            sh -n "$f"
+            bash -n "$f"
+          done
+
+      - name: Run ShellCheck (POSIX sh)
+        run: |
+          shellcheck -s sh -S warning components/redis/install.sh tests/test_redis.sh
+
+      - name: Run Redis unit tests
+        run: |
+          sh tests/test_redis.sh components/redis/install.sh
